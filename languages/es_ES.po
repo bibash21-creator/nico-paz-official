@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Nico Paz Theme\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Antigravity\n"
+
+msgid "Official Midfield Maestro"
+msgstr "Maestro del Mediocampo Oficial"
+
+msgid "Live"
+msgstr "En Vivo"
+
+msgid "Shop"
+msgstr "Tienda"
+
+msgid "Select your perspective. Explore the cinematic journey of Nico Paz through the official media archive."
+msgstr "Selecciona tu perspectiva. Explora el viaje cinematográfico de Nico Paz a través del archivo oficial de medios."
+
+msgid "Access Store"
+msgstr "Acceder a la Tienda"
+
+msgid "Archive Sync Ready"
+msgstr "Archivo Sincronizado"
+
+msgid "Archive Selection Input"
+msgstr "Entrada de Selección de Archivo"
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "THE COLLECTION"
+msgstr "LA COLECCIÓN"
+
+msgid "Official technical gear and limited drops."
+msgstr "Equipamiento técnico oficial y lanzamientos limitados."
+
+msgid "Full Catalog"
+msgstr "Catálogo Completo"

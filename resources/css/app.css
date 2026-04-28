@@ -1,0 +1,206 @@
+@tailwind base;        /* 🏗️ Core Tailwind base styles (resets) */
+@tailwind components;  /* 🧩 Core Tailwind component classes */
+@tailwind utilities;   /* 🛠️ Core Tailwind utility classes */
+
+/* ============================================================
+   BASE LAYER — Global defaults and HTML element overrides
+   ============================================================ */
+@layer base {
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 🧊 Modern Arctic Light Mode: Vibrant Ice-Blue depth */
+  body {
+    @apply bg-arctic-50 text-slate-900 antialiased min-h-screen font-sans transition-colors duration-500;
+  }
+
+  /* 🌑 Deep Obsidian Dark Mode */
+  .dark body {
+    @apply bg-deep-slate-950 text-white;
+  }
+
+  /* 🎨 Text selection: Azure Cobalt highlight */
+  ::selection {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  /* 📏 Custom Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+
+  ::-webkit-scrollbar-track {
+    background: #f0f9ff;
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: #020617;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-arctic-200 rounded-full border-2 border-transparent bg-clip-content;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-deep-slate-800;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-azure-cobalt-500;
+  }
+
+  /* 🖋️ Display font for all headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+
+  /* 📰 WordPress Pagination styling */
+  .page-numbers {
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-xl text-sm font-bold transition-all;
+    @apply text-arctic-400 border border-arctic-100 bg-white;
+  }
+  .dark .page-numbers {
+    @apply text-slate-400 bg-deep-slate-900 border-slate-800;
+  }
+  .page-numbers:hover,
+  .page-numbers.current {
+    @apply bg-azure-cobalt-500 text-white border-azure-cobalt-500 shadow-lg shadow-azure-cobalt-500/30;
+  }
+}
+
+/* ============================================================
+   COMPONENTS LAYER — Reusable UI patterns
+   ============================================================ */
+@layer components {
+
+  /* 💎 Frost Glassmorphism: Clear and vibrant */
+  .glass {
+    @apply bg-white/60 backdrop-blur-2xl border border-white shadow-2xl;
+  }
+  .dark .glass {
+    @apply bg-white/5 border-white/10;
+  }
+
+  /* 🚀 Hover Lift effect */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.2);
+  }
+
+  /* 🏷️ Badge component */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border;
+  }
+  .badge-cobalt {
+    @apply bg-arctic-100 text-azure-cobalt-600 border-arctic-200;
+  }
+  .dark .badge-cobalt {
+    @apply bg-azure-cobalt-500/10 text-azure-cobalt-400 border-azure-cobalt-500/20;
+  }
+
+  /* 📊 Premium Arctic Stat card */
+  .stat-card {
+    @apply bg-white rounded-3xl border border-arctic-100 p-8 shadow-sm transition-all;
+  }
+  .stat-card:hover {
+    @apply border-azure-cobalt-500/40 shadow-2xl shadow-azure-cobalt-500/15 -translate-y-1;
+  }
+  .dark .stat-card {
+    @apply bg-deep-slate-900 border-deep-slate-800 shadow-none;
+  }
+
+  /* 🃏 Post card */
+  .post-card {
+    @apply flex flex-col bg-white rounded-3xl border border-arctic-100 overflow-hidden shadow-sm transition-all;
+  }
+  .post-card:hover {
+    @apply border-azure-cobalt-500/40 shadow-2xl shadow-azure-cobalt-500/15 -translate-y-1;
+  }
+  .dark .post-card {
+    @apply bg-deep-slate-900 border-deep-slate-800 shadow-none;
+  }
+
+  /* 🖊️ Form input Arctic styles */
+  .form-input {
+    @apply w-full px-5 py-4 rounded-2xl border bg-white border-arctic-100 text-slate-900 text-sm font-medium transition-all;
+  }
+  .form-input::placeholder {
+    @apply text-arctic-300;
+  }
+  .form-input:focus {
+    @apply outline-none ring-4 ring-azure-cobalt-500/15 border-azure-cobalt-500/40;
+  }
+  .dark .form-input {
+    @apply bg-deep-slate-900 border-deep-slate-800 text-white placeholder-slate-600;
+  }
+
+  /* 📧 Premium Newsletter Container */
+  .newsletter-container {
+    @apply bg-white/15 backdrop-blur-md border border-white/20 rounded-3xl transition-all;
+  }
+  .newsletter-container:focus-within {
+    @apply ring-4 ring-azure-cobalt-500/20 border-azure-cobalt-500/40 bg-white/20;
+  }
+
+  /* 📈 Skill bar (width animated by JS) */
+  .skill-bar {
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* 🌓 Section divider */
+  .section-divider {
+    @apply border-t border-arctic-100;
+  }
+  .dark .section-divider {
+    @apply border-deep-slate-800;
+  }
+
+  /* 🔵 Glow effect */
+  .glow-cobalt {
+    @apply shadow-[0_0_50px_-10px_rgba(37,99,235,0.4)];
+  }
+}
+
+/* ============================================================
+   UTILITIES LAYER — Custom animation keyframes
+   ============================================================ */
+@layer utilities {
+
+  /* 🏃 Marquee ticker scroll */
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* 🌊 Float up/down */
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+  }
+
+  /* ✨ Fade in */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ⬆️ Slide up */
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
